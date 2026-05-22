@@ -17,10 +17,12 @@ class WordApiService {
       ),
       _client = client ?? http.Client();
 
-  static WordApiService? fromEnvironment() {
+  static const _defaultUrl = 'https://nextword-api.onrender.com';
+
+  static WordApiService fromEnvironment() {
     const apiUrl = String.fromEnvironment('NEXTWORD_API_URL');
-    if (apiUrl.trim().isEmpty) return null;
-    return WordApiService(baseUrl: apiUrl.trim());
+    final url = apiUrl.trim().isNotEmpty ? apiUrl.trim() : _defaultUrl;
+    return WordApiService(baseUrl: url);
   }
 
   bool get isConfigured => baseUri.toString().isNotEmpty;
