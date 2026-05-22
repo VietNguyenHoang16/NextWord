@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nextword-api
+    env: dart
+    region: singapore
+    plan: free
+    buildCommand: cd server && dart pub get
+    startCommand: cd server && dart run bin/nextword_server.dart
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PORT
+        value: 8080
